@@ -138,7 +138,7 @@ class DojoBuffer extends Buffer {
     this.images = {}; // per eid
   }
   wBeginning(lead) {
-    return this.wIf(lead, lead)
+    return this.wIf(lead && (lead != 'tp'), lead)
                .w('<ol>')
                .lnk ('《香讚》',        'various.js', '_1',  '爐香讚.png')
                .lnk ('南無三寶',        'various.js', '_3',  '三寶佛.png')
@@ -146,6 +146,7 @@ class DojoBuffer extends Buffer {
                .lnk ('《開經偈》',      'various.js', '_4',  '釋迦牟尼佛.jpg')
                .lnk('《蓮池讚》',       'various.js', '_6',  '極樂世界圖.png')
                .lnk('南無極樂三聖',     'various.js', '_6',  '極樂世界三聖.jpg')
+               .lnkIf(lead == 'tp', '禮請二十五護法菩薩','various.js', '_75', '觀世音菩薩1.jpg')
                .lnk('禮請護法天龍',     'various.js', '_72', '四大天王.jpg');
   }
   w懺悔發願() {
@@ -168,6 +169,9 @@ class DojoBuffer extends Buffer {
   mainlnkS(name, js, anchor, img)     { return this.lnk(name, js, anchor, img, true, true); }
   mainlnk (name, js, anchor, img)     { return this.lnk(name, js, anchor, img, true); }
   lnkS(name, js, anchor, img, isMain) { return this.lnk(name, js, anchor, img, isMain, true); }
+  lnkIf(cond, name, js, anchor, img, isMain, isSmall) {
+    return !cond ? '' : this.lnk(name, js, anchor, img, isMain, isSmall);
+  }
   lnk (name, js, anchor, img, isMain, isSmall) {
     var eid = ++curEID;
     this.images[eid] = { img, js, anchor };
@@ -212,7 +216,7 @@ class DojoBuffer extends Buffer {
   }
 
   PureLandSession() {
-    this.wBeginning()
+    this.wBeginning('tp')
         .mainlnk('《佛說阿彌陀經》', 'amtb.js', null, '極樂世界圖.png')
         .mainlnkS('阿彌陀佛四十八願', '../淨土宗/《無量壽經》/48.html', null, '極樂世界圖.png')
         .lnkS('拔一切業障根本<br>得生淨土陀羅尼', 'various.js', '_7', '南無阿彌陀佛.jpg')
