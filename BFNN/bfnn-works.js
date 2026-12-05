@@ -34,7 +34,7 @@ class BfnnStats {
                  '曇無蜜多|曇無讖|曇無竭|釋曇景|釋智|法增|曼陀羅仙|義淨|曇曜|吉迦夜|' +
                  '支謙|法賢')
         .addList('alt', '聖嚴|慧律|海濤|宣化|道證')
-        .addList('xgauth', '信裹|鼓瞍|耕虛');
+        .addList('xgauth', '信裹|鼓瞍|一凡');
     this.regexp = new RegExp(this.regexp, 'g');
   }
   addList(type, list) {
