@@ -251,6 +251,7 @@ class DocInfo {
     this.volNumStart = 1;
     this.tocJS = 0;
     this.tips = {};
+    this.autoA = 1;
     this.addMyTips();
   }
   reInit(firstVol, totalVols, vol, labels) {
@@ -463,8 +464,17 @@ class DocInfo {
   writeln(ln, lnnum) {
     var toHL, idx1, idx2;
     if (ln.startsWith('/SEPSECTION')) { // e.g. 2161
-      this.w('<hr class=volsep>');
-      ln = '/' + ln.substr(4);
+      if (ln.startsWith('/SEPSECTION_A')) { // e.g. 9120/*.js
+        var id = 'a' + to3d(this.autoA++);
+        this.w(`<a id="${id}" name="${id}"></a><hr class=volsep>\n`);
+        ln = '/SECTION' + ln.substr(13);
+      } else {
+        this.w('<hr class=volsep>');
+        ln = '/' + ln.substr(4);
+      }
+    }
+    else if (ln.startsWith('/SECTION_A')) {
+      ln = '/SECTION:a' + to3d(this.autoA++) + ln.substring(10);
     }
 
     if (ln[0] == '!') { // e.g. 9010/16.js -- to be depreated, in favor of at the end
@@ -739,7 +749,7 @@ class DocInfo {
     if (append) cls = cls.substring(1);
     if (cls.length == 1) // e.g. L R C S
       cls = 'TEXT' + cls;
-    if (cls.startsWith('TEXT') && cls.endsWith('R'))
+    if ((cls.startsWith('TEXT') || cls.startsWith('KaiTi')) && cls.endsWith('R'))
       cls = cls.substring(0, cls.length-1) + ' align=right';
     else if (cls.endsWith('-R'))
       cls = cls.substring(0, cls.length-2) + ' align=right';
@@ -899,16 +909,19 @@ function writeBfnnStart(t,s) { docInfo.writeStart(t,s); }
 function writeBfnnEnd()      { docInfo.writeEnd(); }
 function writeXgEnd(center)  { docInfo.setXG(center).writeEnd(); }
 
-function xref(num) {
-  function subfolder(num) {
-    if (num <= 1000) return 'books';
-    if (num <= 2016) return 'books2';
-    if (num <= 2999) return 'books3';
-    if (num >= 9000) return 'books9';
-    return '';
-  }
-  window.open(`../${subfolder(num)}/${to4d(num)}.htm`, 'ext');
+function bfnnSubfolder(num) {
+  if (num <= 1000) return 'books';
+  if (num <= 2016) return 'books2';
+  if (num <= 2999) return 'books3';
+  if (num >= 9000) return 'books9';
+  return '';
 }
+function bfnnLnk(num) { return `../${bfnnSubfolder(num)}/${to4d(num)}.htm`; } 
+function xref(num) { window.open(bfnnLnk(num), 'ext'); }
+function bfnnA(num, name, quoted, attrs) {
+  var x = `<a href="${bfnnLnk(num)}" ${attrs||''}>${name}</a>`;
+  return quoted ? `《${x}》` : x;
+} 
 
 // typically for long series, where preloading all js files is a waste.
 var SC; // singleton

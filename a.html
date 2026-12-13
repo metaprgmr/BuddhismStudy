@@ -26,9 +26,9 @@ const siteMap = { // for static URLs
   'gdh':     'GDH/index.html',
   'wlsj':    '淨土宗/《無量壽經》/index.html',
   'jie':     '淨土宗/《無量壽經》/Jie.html',
-  'yg':      '淨土宗/西方二聖開示/印光大師文鈔菁華錄.html',
-  'jk':      '淨土宗/西方二聖開示/JK-teachings.html',
-  'jkfs':    '淨土宗/西方二聖開示/JK-teachings.html',
+  'yg':      '淨土宗/西方二聖開示/印光大師文鈔菁華錄.html?i',
+  'jk':      '淨土宗/西方二聖開示/JK-teachings.html?i',
+  'jkfs':    '淨土宗/西方二聖開示/JK-teachings.html?i',
   'jjfs':    '個人文集/淨界法師.html',
   'gtr':     '個人文集/甘台榮居士.html',
 
@@ -40,23 +40,35 @@ const siteMap = { // for static URLs
   'download':'getcontent.html',
   'home':    'index.html'
 };
+
 (() => {
-  var id = get('id'), lib, uri = siteMap[id];
-  if (uri) { redir(uri); return; }
+  var url = myurl(), id = get('id'), lib, uri = siteMap[id], ankor = '';
+  var idx = url.indexOf('#');
+  if (idx >= 0) ankor = url.substr(idx);
+  var a = uri.split('?');
+  if (a.length > 1) {
+    uri = a[0];
+    if (ankor[0] == '#') ankor = ankor.substr(1);
+    ankor = '?' + a[1] + '=' + ankor;
+  }
+  if (uri) {
+    redir(uri + ankor);
+    return;
+  }
   if (id && id.length == 4) {
     switch(id[0]) { case '0': case '1': case '2': case '9': lib = id; break; }
   }
   if (lib)
-    showLib(lib);
+    showLib(lib, ankor);
   else if (id == 'all')
     showAll();
   else {
     var ai = articleInfo[id];
-    redir(`個人文集/${ai && ai.uri || 'index.html'}`);
+    redir(`個人文集/${ai && ai.uri || 'index.html'}` + ankor);
   }
 })();
 
-function showLib(id) {
+function showLib(id, ankor) {
   var vol = get('vol');
   if (vol != null) vol = '?vol=' + vol; else vol = '';
   var uri = 'BFNN/book/books';
@@ -66,7 +78,7 @@ function showLib(id) {
   case '2': uri += '3'; break;
   default:  uri += id[0]; break;
   }
-  redir(`${uri}/${id}.htm${vol}`);
+  redir(`${uri}/${id}.htm${vol}` + ankor);
 }
 
 function showAll() {

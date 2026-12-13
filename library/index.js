@@ -208,10 +208,10 @@ function showList(category) {
   buf.w('</table></td></tr></table>');
   if (allSutras) showSutraList(buf);
   if (!cntToGet) cntToGet = ''
-  else cntToGet = ` <i>${nouns(cntToGet, 'internal work')} yet to get.</i>`;
+  else cntToGet = ` <i>Yet to get ${nouns(cntToGet, 'internal work')}.</i>`;
   if (!cntToGet9) cntToGet9 = '';
-  else cntToGet9 = ` <i>${nouns(cntToGet9, 'external work')} yet to get.</i>`;
-  buf.w(`<p>total: ${cnt}.${cntToGet}${cntToGet9}</p><hr width="1000px" color=gray>`)
+  else cntToGet9 = ` <i>Yet to get ${nouns(cntToGet9, 'external work')}.</i>`;
+  buf.w(`<p>Total: ${cnt}.${cntToGet}${cntToGet9}</p><hr width="1000px" color=gray>`)
      .render('stg');
 }
 

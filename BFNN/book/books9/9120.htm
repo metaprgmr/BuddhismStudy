@@ -1,0 +1,46 @@
+<html>
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<title></title>
+<link rel="stylesheet" href="../books/book.css">
+<style>
+span { display: inline-block; width: 28px; text-align:right }
+</style>
+<script src="../../../util/utils.js"></script>
+<script src="../mybfnn.js"></script>
+</head>
+<body link=blue vlink=purple background="../books/textbackground.jpg" class="Normal">
+<div id="stg"></div>
+</body></html>
+
+<script>
+var SC = new (class extends SeriesContainer {
+  constructor() { super(); }
+
+  loadJS(vol) { addjs(`9120/${to3d(vol||0)}.js`); }
+
+  showPage() {
+    var base = 'https://www.amtb.tw/blog/', buf = new Buffer();
+    new (class extends DocInfo {
+      constructor() {
+        super();
+        this.setVolumesInJS(true, true).setNavBreakAt(30).setBuffer(buf).setXG().reInit(9120, 2);
+        this.volNum = SC.volNum;
+        this.volTitle = SC.volTitle;
+        this.blogID = SC.blogID || '';
+        var ttl = '淨空法師開示摘錄',
+            srcBase = `選自<a href="${base}">淨空老法師專集</a>網站`;
+        if (!this.volNum)
+          this.writeStart(ttl)
+              .writeBody(`\n/TEXT030C/${srcBase}\n${SC.text}\n/VOLSEP/`, true);
+        else
+          this.writeStart(`${ttl}||${this.volTitle}`)
+              .writeBody(`\n/TEXT030C/${srcBase}・<a href="${base}archives/${this.blogID}">同名文</a>\n${SC.text}\n/VOLSEP/`, true);
+      }
+    })(); // class extends DocInfo
+    buf.render('stg');
+  }
+})(); // SC
+
+SC.show(get('vol'), get('n'));
+</script>

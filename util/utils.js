@@ -233,8 +233,9 @@ var queryParams;
 function get(name) {
   if (!queryParams) { // singleton, instantiated on-demand
     queryParams = {};
-    if (location.search.startsWith('?')) {
-      var qparams = location.search.substring(1).split('&');
+    var url = location.search;
+    if (url.startsWith('?')) {
+      var qparams = url.substring(1).split('&');
       for (var i=0; i<qparams.length; ++i) {
         var a = qparams[i].split('=');
         queryParams[decodeURIComponent(a[0])] = decodeURIComponent(a[1]);
@@ -293,6 +294,7 @@ function addjs() {
     if (uri) w('<sc' + 'ript sr' + 'c="' + uri + '">' + '</s' + 'cri' + 'pt>');
   }
 }
+function myurl() { return document.location.href; }
 function addStyleTag(s)     { s && addHeadEl('style', { "textContent":s }); }
 function toEl(x)  { return (typeof x=='string')?document.getElementById(x):x; }
 function e(id)    { return document.getElementById(id) }

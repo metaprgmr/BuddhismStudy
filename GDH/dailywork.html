@@ -170,7 +170,7 @@ class DojoBuffer extends Buffer {
   mainlnk (name, js, anchor, img)     { return this.lnk(name, js, anchor, img, true); }
   lnkS(name, js, anchor, img, isMain) { return this.lnk(name, js, anchor, img, isMain, true); }
   lnkIf(cond, name, js, anchor, img, isMain, isSmall) {
-    return !cond ? '' : this.lnk(name, js, anchor, img, isMain, isSmall);
+    return !cond ? this : this.lnk(name, js, anchor, img, isMain, isSmall);
   }
   lnk (name, js, anchor, img, isMain, isSmall) {
     var eid = ++curEID;

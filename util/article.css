@@ -20,8 +20,10 @@ brown { color:brown }
 teal  { color:teal }
 gray  { color:gray }
 lightgray  { color:lightgray }
+v { color:#066 }
 verse { color:#066 }
 .verse { color:#066 }
+nvq { color:#339 } /* non-verse quote */
 nonverse { color:black }
 .nonverse { color:black }
 kepan { color:#339; font-weigth:normal }

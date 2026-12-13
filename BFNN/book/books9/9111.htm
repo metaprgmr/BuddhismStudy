@@ -1,0 +1,82 @@
+<html>
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<title>太上感應篇講記</title>
+<link rel="stylesheet" href="../books/book.css">
+<script src="../../../util/utils.js"></script>
+<script src="../mybfnn.js"></script>
+</head>
+<body link=blue vlink=purple background="../books/textbackground.jpg" class="Normal">
+<div id="stg"></div>
+</body></html>
+
+<script>
+function hy40(ttl) { return bfnnA(9040, ttl||'普賢行願品', true); }
+const JGJ  = bfnnA(9868, '金剛經', true);
+const DJJ  = bfnnA(9030, '大集經', true);
+const HY   = bfnnA(9010, '華嚴', true);
+const HYJ  = bfnnA(9010, '華嚴經', true);
+const NP   = bfnnA(9011, '涅槃', true);
+const NPJ  = bfnnA(9011, '涅槃經', true);
+const YJ   = bfnnA(  15, '圓覺', true);
+const YJJ  = bfnnA(  15, '圓覺經', true);
+const DZ   = bfnnA(  16, '地藏', true);
+const DZJ  = bfnnA(  16, '地藏經', true);
+const DZBYJ= bfnnA(  16, '地藏菩薩本願經', true);
+const FH   = bfnnA( 875, '法華', true);
+const FHJ  = bfnnA( 875, '法華經', true);
+const LY   = bfnnA(  82, '楞嚴', true);
+const LYJ  = bfnnA(  82, '楞嚴經', true);
+const WLSJ = bfnnA( 360, '無量壽經', true);
+const GWLSJ= bfnnA(  31, '觀無量壽佛經', true);
+const GJ   = bfnnA(  31, '觀經', true);
+const AMTJ = bfnnA(  86, '阿彌陀經', true);
+const  MTJ = bfnnA(  86, '彌陀經', true);
+const FWJ  = bfnnA(9052, '梵網經', true);
+const ZDG  = bfnnA( 514, '證道歌', true);
+const LF4X = bfnnA( 112, '了凡四訓', true);
+const TSGYP= bfnnA( 477,'太上感應篇', true);
+const   GYP= bfnnA( 477,'感應篇', true);
+const JING = bfnnA(1803, '十善業道經', true);
+const Jing = bfnnA(1803, '佛說十善業道經', true);
+const jing = '《十善業道經》';
+var SC = new (class extends SeriesContainer {
+  constructor() { super(); }
+
+  loadJS(vol) { addjs(`9111/${to3d(vol||1)}.js`); }
+
+  showPage() {
+    var base = 'https://www.hwadzan.com/education/play?menuidparent=19&menuidchild=14&numbers=',
+        buf = new Buffer();
+    new (class extends DocInfo {
+      constructor() {
+        super();
+        this.setVolumesInJS(false, true).setNavBreakAt(30).setBuffer(buf).setXG().reInit(9111, 149);
+        this.volTitle = SC.volTitle;
+        this.volNum = SC.volNum;
+        var lnk = !this.volNum ? `<a href="${base}" target="extra">19-014</a>（共149集）`
+                               : `<a target="extra" href="${base}${246802+this.volNum}">19-014-${to4d(this.volNum)}</a>`;
+//      if (!this.volNum) {
+//        this.writeStart(`《佛說十善業道經》講記`);
+//        this.writeBody(`\n/TEXT030C/淨空法師 主講　新加坡淨宗學會 【華藏檔名：${lnk}】\n${SC.text}\n/VOLSEP/`, true);
+//      }
+//      else
+        {
+          var zn = zNumber(this.volNum), ttl = '';
+          if (this.volTitle) ttl = `　<ail>〖${this.volTitle}〗</ail>`;
+          this.writeStart(`《佛說十善業道經》講記|（第${zn}集）`);
+          this.writeBody(`\n/TEXT030C/淨空法師 主講　${SC.lectureDate}　新加坡淨宗學會 【華藏檔名：${lnk}】\n
+/SECTION/第${zn}集${ttl}
+${SC.text}
+/VOLSEP/`, true);
+        }
+      }
+    })(); // class extends DocInfo
+    buf.render('stg');
+  }
+})(); // SC
+
+SC.show(get('vol')); // 卷
+
+// https://www.hwadzan.com/education/play?menuidparent=19&menuidchild=14&voice&mp4=0&numbers=246803
+</script>

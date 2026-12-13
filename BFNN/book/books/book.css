@@ -11,6 +11,10 @@ SongTi      { font-family: SimSong, "Songti TC", "宋体", STSong, "华文宋体
 .HeiTi      { font-family: SimHei, "黑体", STHeiti, "华文黑体" }
 HeiTi       { font-family: SimHei, "黑体", STHeiti, "华文黑体" }
 
+.TINY { font-size:5px }
+.TINY6 { font-size:6px }
+.TINY7 { font-size:7px }
+.TINY8 { font-size:8px }
 .BQKaiTi    { margin-left:24.0pt; margin-right:12.0pt; margin-top:0pt; margin-bottom:.0001pt; font-size:12.0pt; font-family: KaiTi, "Kaiti TC", "楷体", STKaiti, "华文楷体" }
 .BQKaiTi14  { margin-left:24.0pt; margin-top:0pt; margin-bottom:.0001pt; font-size:14.0pt; font-family: KaiTi, "Kaiti TC", "楷体", STKaiti, "华文楷体" }
 .BQKaiTi14L { margin-left:0.0pt; margin-top:0pt; margin-bottom:.0001pt; font-size:14.0pt; font-family: KaiTi, "Kaiti TC", "楷体", STKaiti, "华文楷体" }
@@ -165,8 +169,9 @@ subtitle  {margin:0cm; margin-bottom:.0001pt; font-size:20.0pt; font-family:標�
 .VERSEL   {margin:0cm; margin-bottom:.0001pt; font-size:12.0pt; font-family:細明體; text-indent:0.0pt; font-weight:bold; color:teal;}
 .MANTRA   {margin:0cm; margin-bottom:.0001pt; font-size:12.0pt; font-family:細明體; text-indent:24.0pt; color:teal;}
 verse     {color:teal;}
-verse9    {margin:0cm; margin-bottom:.0001pt; font-size:12.0pt; font-family:細明體; text-indent:24.0pt; color:#15650f;}
 v         {color:teal;}
+nv        {color:#339;}
+verse9    {margin:0cm; margin-bottom:.0001pt; font-size:12.0pt; font-family:細明體; text-indent:24.0pt; color:#15650f;}
 kpv       {color:teal; opacity:0.6;} /* KePan Verse */
 kpr       {color:#339; opacity:0.6;} /* KePan Reference */
 v0        {color:teal; font-weight:bold;}

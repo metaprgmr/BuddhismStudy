@@ -4,7 +4,7 @@ var articleInfo = {},
 
 function w() { for (var i in arguments) document.write(arguments[i]) }
 
-function endOfArticle(id, moreLnks) {
+function endOfArticle(id, moreLnks, buf) {
   var info = articleInfo[id], invalidID = !info || info.invalidID;
   if (!info) throw `endOfArticle(id:'${id}'): invalid id.`;
   var returnLnk;
@@ -13,14 +13,15 @@ function endOfArticle(id, moreLnks) {
   if (!returnLnk) returnLnk = '<a href="../index.html">返回主頁</a>';
   else returnLnk += '　　<a href="../index.html">返回主頁</a>';
   if (moreLnks) returnLnk = moreLnks + '　　' + returnLnk;
-  w(`
+  var c = `
 <div class="noprint">
 <p>${returnLnk}</p><hr>
 <div align=center class="copyright"></div>
 </div>
 <div class="forprint" style="text-align:center"><hr>
 https://metaprgmr.github.io/BuddhismStudy/a.html?id=${id}${invalidID?' *':''}
-</div>`);
+</div>`;
+  buf ? buf.w(c) : w(c);
 }
 
 function listArticles() {
@@ -30,6 +31,7 @@ function listArticles() {
   buf.w('<center><table>');
   for (var i in artIDs) {
     var ainfo = articleInfo[artIDs[i]], id = ainfo.id;
+    if (id.indexOf('0911') == 2 && id[1] == 6) continue;
     if (id.length == 6) id = id.substr(0,2) + '-' + id.substr(2,2) + '-' + id.substr(4);
     buf.w(`<tr><td>${id}</td><td width="20px"></td><td><a href="${ainfo.uri}">${ainfo.title}</a></td></tr>`);
   }
@@ -56,14 +58,13 @@ function listArticles() {
 260107|百過歌
 260111|佛子根
 251107|念佛节奏.html|念佛节奏計算器
-250917|發露懺悔
 250515|廿字加卅字
+250917|發露懺悔
 260210|念佛訣竅
 260526|海賢老和尚語錄
-260719|拜佛與三觀
-261106|著境即魔分別無定.html|著境即魔，分別無定
 261125|定弘法師淨修開示
 261128|二十五位菩薩
+261212|修行的原理與操作
 #######
 260730|觀音娘娘頌
 240531|《無量壽經》三聖之考究
@@ -89,21 +90,23 @@ function listArticles() {
 260525|托福進修學校
 260629|小乘大乘
 xxxxxxxxxxxxxxxx
-231111|DuBist.html|Du Bist Was Du Isst
 250530|淨界法師.html|【善知識】淨界法師
+250629|北川致遠書社.html|【善知識】北川致遠書社
 260609|甘台榮居士.html|【善知識】甘台榮居士
 260625|南懷瑾老師.html|【善知識】南懷瑾老師
-250629|北川致遠書社.html|【善知識】北川致遠書社
 260713|智慧的密码.html|【善知識】智慧的密码
-260221|一念相應一念佛.html|【善知識】「一念相應一念佛」
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-260921|世界佛教教皇
+231111|DuBist.html|Du Bist Was Du Isst
 231222|養生乎.html|養生，乎？
-250625|淨空法師是對的
 250603|素質
+250625|淨空法師是對的
 250916|十句
-260628|打坐歌
+260221|一念相應一念佛.html|【善知識】「一念相應一念佛」
 260613|構思
+260628|打坐歌
+260719|拜佛與三觀
+260911|世界佛教教皇
+261106|著境即魔分別無定.html|著境即魔，分別無定
 szs|善知識
 `.trim().split('\n');
 
