@@ -45,13 +45,13 @@ const siteMap = { // for static URLs
   var url = myurl(), id = get('id'), lib, uri = siteMap[id], ankor = '';
   var idx = url.indexOf('#');
   if (idx >= 0) ankor = url.substr(idx);
-  var a = uri.split('?');
-  if (a.length > 1) {
-    uri = a[0];
-    if (ankor[0] == '#') ankor = ankor.substr(1);
-    ankor = '?' + a[1] + '=' + ankor;
-  }
   if (uri) {
+    var a = uri.split('?');
+    if (a.length > 1) {
+      uri = a[0];
+      if (ankor[0] == '#') ankor = ankor.substr(1);
+      ankor = '?' + a[1] + '=' + ankor;
+    }
     redir(uri + ankor);
     return;
   }
