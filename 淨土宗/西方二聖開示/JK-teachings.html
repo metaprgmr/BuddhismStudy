@@ -25,7 +25,7 @@ verse { color:teal }
 <center>
 
 <script>
-var lsn, idx = get('i'), isOrig = (idx === 'orig');
+var lsn, idx = get('i'), isOrig = (idx === 'orig'), view = get('v') || '';
 if (idx == 'random')
   lsn = JK.getRandomLesson();
 else if ('randomall' == (idx || '').toLowerCase())
@@ -66,12 +66,12 @@ if (lsn) {
       console.log(lsn.id, '\n', visited[lsn.id], '\n', lsn.title);
       err = true;
     }
-    w('<tr>',
-      '<td class="info" nowrap>', type || '', '</td>',
-      '<td align="right" class="toc">', parseInt(i)+1, '.&nbsp;</td>',
-      '<td class="', cls, '"><a href="?i=', lsn.id, '">', lsn.title, '</a></td>',
-      '<td class="toc" width="20">&nbsp;</td>',
-      '<td class="info" align="right">', lsn.ziCount(), '字&nbsp;&nbsp;</td>');
+    w(`<tr>
+<td class="info" nowrap>${type || ''}</td>
+<td align="right" class="toc">${parseInt(i)+1}.&nbsp;</td>
+<td class="${cls}"><a href="?i=${lsn.id}" target="${view}">${lsn.title}</a></td>
+<td class="toc" width="20">&nbsp;</td>
+<td class="info" align="right">${lsn.ziCount()}字&nbsp;&nbsp;</td>`);
     if (isOrig) {
       var src = lsn.source || '';
       if (src.startsWith('淨土大經科註') ||

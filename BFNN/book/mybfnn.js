@@ -153,9 +153,9 @@ function nVolsTOC(ttl, txt, sepW, singlePage) { // e.g. 9051/00.js for non-singl
         if (singlePage)
           col = `<a href="javascript:showTop('${ref}')">${col}</a>`;
         else if (b.length > 1)
-          col = `<a href="?vol=${ref}&pin=${b[1].trim()}">${col}</a>`;
+          col = `<a href="?vol=${ref}&pin=${b[1].trim()}" target="${this.view}">${col}</a>`;
         else
-          col = `<a href="?vol=${ref}">${col}</a>`;
+          col = `<a href="?vol=${ref}" target="${this.view}">${col}</a>`;
       } else {
         lastCol = col;
       }
@@ -180,7 +180,7 @@ function inPageStart(newPin, id, pastPin, newprefix) {
 // start can be a number or like '59|p12'
 function simpleTOC(name, start, end, cur) {
   if (!cur) cur = 1;
-  var b = new Buffer(`/TEXT030C/【${name}】`), pin='';
+  var b = new Buffer(`/TEXT030C/【${name}】`), pin='', view = get('v') || '';
   if (typeof start == 'string') {
     var i = start.indexOf('\|');
     if (i > 0) {
@@ -195,17 +195,17 @@ function simpleTOC(name, start, end, cur) {
     if (num == cur)
       b.w('之', zNumber(num));
     else
-      b.w(`<a href="?vol=${i}${pin}">之${zNumber(num)}</a>`);
+      b.w(`<a href="?vol=${i}${pin}" target="${view}">之${zNumber(num)}</a>`);
   }
   return b.render();
 }
 
 function simpleTOCForNames(names, cur, withBrackets) { // cur: 1-based
-  var b = new Buffer('/TEXT030C/'), pin='';
+  var b = new Buffer('/TEXT030C/'), pin=''; view = get('v') || '';
   for (var i=0; i<names.length; ++i) {
     if (i>0) b.w('　　');
     var disp = (cur == i+1) ? `<cur>${names[i]}</cur>`
-                            : `<a href="?vol=${i+1}">${names[i]}</a>`;
+                            : `<a href="?vol=${i+1}" target="${view}">${names[i]}</a>`;
     if (withBrackets)
       b.w('【', disp, '】');
     else
@@ -252,6 +252,7 @@ class DocInfo {
     this.tocJS = 0;
     this.tips = {};
     this.autoA = 1;
+    this.view = get('v') || '';
     this.addMyTips();
   }
   reInit(firstVol, totalVols, vol, labels) {
@@ -389,8 +390,9 @@ class DocInfo {
     return this;
   }
   writeSeriesNavForJS(links) {
+    var me = this;
     function lnk(vnum, disp) {
-      return `<a class="seriesnav" href="?vol=${vnum}">${disp}</a>`;
+      return `<a class="seriesnav" href="?vol=${vnum}" target="${me.view}">${disp}</a>`;
     }
     this.w('<div class=noprint>');
     if (this.hasTOCJS)
@@ -465,16 +467,16 @@ class DocInfo {
     var toHL, idx1, idx2;
     if (ln.startsWith('/SEPSECTION')) { // e.g. 2161
       if (ln.startsWith('/SEPSECTION_A')) { // e.g. 9120/*.js
-        var id = 'a' + to3d(this.autoA++);
+        var id = 'a' + to3d(this.autoA);
         this.w(`<a id="${id}" name="${id}"></a><hr class=volsep>\n`);
-        ln = '/SECTION' + ln.substr(13);
+        ln = `/SECTION/${this.autoA++}.&nbsp;${ln.substr(14)}`;
       } else {
         this.w('<hr class=volsep>');
         ln = '/' + ln.substr(4);
       }
     }
     else if (ln.startsWith('/SECTION_A')) {
-      ln = '/SECTION:a' + to3d(this.autoA++) + ln.substring(10);
+      ln = `/SECTION:a${to3d(this.autoA)}/${this.autoA++}.&nbsp;${ln.substr(11)}`;
     }
 
     if (ln[0] == '!') { // e.g. 9010/16.js -- to be depreated, in favor of at the end
@@ -932,6 +934,7 @@ class SeriesContainer { // prototype: 9010
     this.text   = undefined; // default impl
     this.loadWait = 300;
     this.tocJS  = 0;
+    this.view = get('v') || '';
   }
   setLoadWait(msecs) { this.loadWait = msecs; return this; }
 

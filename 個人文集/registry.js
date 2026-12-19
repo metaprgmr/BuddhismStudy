@@ -31,7 +31,9 @@ function listArticles() {
   buf.w('<center><table>');
   for (var i in artIDs) {
     var ainfo = articleInfo[artIDs[i]], id = ainfo.id;
-    if (id.indexOf('0911') == 2 && id[1] == 6) continue;
+    if ((id.indexOf('0921') == 2) ||
+        (id.indexOf('1106') == 2))
+      if (id[1] == 6 && !SEMOY) continue;
     if (id.length == 6) id = id.substr(0,2) + '-' + id.substr(2,2) + '-' + id.substr(4);
     buf.w(`<tr><td>${id}</td><td width="20px"></td><td><a href="${ainfo.uri}">${ainfo.title}</a></td></tr>`);
   }
@@ -44,12 +46,13 @@ function listArticles() {
 240530|${jklb}認識佛教筆記.html|《認識佛教》筆記${MULTI_SEP}240608|${jklb}Review-Qs.html|等
 250328|WLSJs_various.html|《無量壽經》諸版對照
 260220|彌陀要解精要.html|《彌陀要解》精要
+261219|淨業三福講記精要.html|《淨業三福講記》精要
+260205|YG333-synopsis.html|《印光文鈔菁華錄》梗概
 250828|地藏菩薩大智開示
 260527|一實境界
 250801|《宗鏡錄》摘要
 251007|圓音講義
 251013|大慧總問
-260205|YG333-synopsis.html|《印光文鈔菁華錄》梗概
 260123|DZJ-synopsis.html|《地藏菩薩本願經》梗概
 250509|CAUSE-AND-EFFECT.html|《因果》
 261117|三細六粗
@@ -86,7 +89,6 @@ function listArticles() {
 250527|一即一切
 240605|毛虫
 250630|凡夫苦
-260524|有感
 260525|托福進修學校
 260629|小乘大乘
 xxxxxxxxxxxxxxxx
@@ -102,11 +104,12 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 250625|淨空法師是對的
 250916|十句
 260221|一念相應一念佛.html|【善知識】「一念相應一念佛」
+260524|有感
 260613|構思
 260628|打坐歌
 260719|拜佛與三觀
-260911|世界佛教教皇
-261106|著境即魔分別無定.html|著境即魔，分別無定
+260921|世界佛教教皇.html|世界佛教教皇&nbsp;◃
+261106|著境即魔分別無定.html|著境即魔，分別無定&nbsp;◃
 szs|善知識
 `.trim().split('\n');
 

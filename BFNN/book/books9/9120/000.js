@@ -199,10 +199,10 @@ var page2Lst =
 無論是依正，都與我們起心動念、<br>　　言語造作有密切關係`;
 
 function pageTOC(num, ttl, lst) {
-  var buf = new Buffer(`【<a href="?vol=${num}"><b>${ttl}</b></a>】\n/TINY7/ `),
-      a = lst.split('\n');
+  var a = lst.split('\n'), view = get('v') || '',
+      buf = new Buffer(`【<a href="?vol=${num}" target="${view}"><b>${ttl}</b></a>】\n/TINY7/ `);
   for (var i=0; i<a.length; ++i)
-    buf.w('\n', `<span>${i+1}.</span> <a href="?vol=${num}&n=a${to3d(i+1)}">${a[i]}</a>`);
+    buf.w('\n', `<span>${i+1}.</span> <a href="?vol=${num}&n=a${to3d(i+1)}" target="${view}">${a[i]}</a>`);
   return buf.render();
 }
 
