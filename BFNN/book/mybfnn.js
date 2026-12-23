@@ -287,6 +287,7 @@ class DocInfo {
   setGathaClass(cls) { this.gathaClass = cls; return this; }
   setXG(endCenter,titleCls) { this.isXG = true; this.endCenter = endCenter; this.titleExtraCls = titleCls; return this; }
   setHints(hints) { this.hints = hints; return this; }
+  setNavLabels(a) { this.labels = a; return this; }
   set(k,v) { k && v && (this[k]=v); return this; }
   w() {
     for(var i in arguments)
@@ -399,11 +400,12 @@ class DocInfo {
       this.w('【', lnk(this.tocJS,'總目錄'), '】', this.tocSepLine ? '\n' : '&nbsp;');
     if (this.volNum <= this.volNumStart) this.w('<inv>&laquo;</inv>');
     else this.w(lnk(this.volNum-1, '&laquo;'));
-    var vnEnd = this.volNumStart+this.totalVols-1;
+    var lbl, vnEnd = this.volNumStart+this.totalVols-1;
     for (var i=this.volNumStart; i<=vnEnd; ++i) {
       var i1 = i - this.volNumStart + 1;
       if (this.navBreakAt && (i1 % this.navBreakAt == 1) && (i1 > 1)) this.w('<br>');
-      var lbl = z10(i);
+      if (this.labels) lbl = this.labels[i-1];
+      else lbl = z10(i);
       this.w('&nbsp;', (i == this.volNum) ? `<cur>${lbl}</cur>` : lnk(i, lbl));
     }
     if (this.volNum >= vnEnd) this.w('&nbsp;<inv>&raquo;</inv>');
@@ -465,6 +467,36 @@ class DocInfo {
   }
   writeln(ln, lnnum) {
     var toHL, idx1, idx2;
+    idx1 = ln.indexOf('/', 2);
+    if (idx1 > 0) {
+      idx2 = ln.indexOf('||', 2);
+      if (idx2 > 0) { // duplex. E.g. 1342
+        var ln1, ln2,
+            cls1 = ln.substring(0, idx2) + '/',
+            cls2 = '/' + ln.substring(idx2+2, idx1+1).trim();
+        if (cls2 == '//') cls2 = '';
+        idx2 = ln.indexOf('||', idx1+1);
+        if (idx2 > 0) {
+          ln1 = ln.substring(idx1+1, idx2);
+          ln2 = ln.substring(idx2+2);
+        } else {
+          ln1 = ln.substring(idx1+1);
+          ln2 = '';
+        }
+        if (!ln2) {
+          ln = cls1 + ln1; // no second part; as usual
+        } else {
+          ln1 = cls1 + ln1;
+          ln2 = cls2 + ln2;
+          this.w('<div class="leftright"><span>'); // div-start left part
+          this.writeln(ln1, lnnum);
+          this.w('</span><span>'); // right part
+          this.writeln(ln2, lnnum);
+          this.w('</span></div>'); // div-close
+          return null;
+        }
+      }
+    }
     if (ln.startsWith('/SEPSECTION')) { // e.g. 2161
       if (ln.startsWith('/SEPSECTION_A')) { // e.g. 9120/*.js
         var id = 'a' + to3d(this.autoA);
@@ -970,10 +1002,13 @@ class SectionHeader {
 
 function footnotes() {
   var styl;
-  function c(v, center) {
-    var ret = `<td style="${styl}"`;
-    if (center) ret += ' align=center';
-    return `${ret} valign=top>${v}</td>`;
+  function c(num, v) {
+    var ret = `<tr><td nowrap valign="top" style="${styl}">`, a = v.split('|');
+    if (a.length > 1)
+      ret += `${a[0]}：</td><td style="${styl}">${a[1]}</td></tr>`;
+    else
+      ret += `&nbsp;[${num}]&nbsp;</td><td style="${styl}">${a[0]}</td></tr>`;
+    return ret;
   }
   var len = arguments.length;
   if (len <= 0) return;
@@ -982,7 +1017,8 @@ function footnotes() {
     styl = 'padding-top:4px';
     if (i>0) styl += '; border-top:0px solid white';
     else     styl += '; border-top:1px solid black';
-    ret += `<tr>${c('&nbsp;[')}${c(i+1,1)}${c(']&nbsp;&nbsp;')}${c(arguments[i]+'　')}</tr>`;
+    ret += c(i+1, arguments[i]);
+//    ret += `<tr>${c('&nbsp;[')}${c(i+1,1)}${c(']&nbsp;&nbsp;')}${c(txt)}</tr>`;
   }
   return ret + '</table>';
 }

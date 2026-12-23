@@ -51,6 +51,7 @@ my_1 { }
 .topbar { border-top:1px solid gray }
 .bottombar { border-bottom:1px solid gray }
 .caption { font-size:36.0pt;font-family:標楷體;color:#f60;font-weight:bold; text-align:center }
+.leftright { display:flex; justify-content:space-between; align-items:top; }
 .kepan { color:#339; font-weigth:normal }
 kp { color:#339 }
 kpDone { color:#339 }
@@ -171,6 +172,7 @@ subtitle  {margin:0cm; margin-bottom:.0001pt; font-size:20.0pt; font-family:標�
 verse     {color:teal;}
 v         {color:teal;}
 nv        {color:#339;}
+.nv       {color:#339;}
 verse9    {margin:0cm; margin-bottom:.0001pt; font-size:12.0pt; font-family:細明體; text-indent:24.0pt; color:#15650f;}
 kpv       {color:teal; opacity:0.6;} /* KePan Verse */
 kpr       {color:#339; opacity:0.6;} /* KePan Reference */

@@ -46,6 +46,7 @@ function listArticles() {
 240530|${jklb}認識佛教筆記.html|《認識佛教》筆記${MULTI_SEP}240608|${jklb}Review-Qs.html|等
 250328|WLSJs_various.html|《無量壽經》諸版對照
 260220|彌陀要解精要.html|《彌陀要解》精要
+261221|淨修捷要報恩談精要.html|《淨修捷要報恩談》精要
 261219|淨業三福講記精要.html|《淨業三福講記》精要
 260205|YG333-synopsis.html|《印光文鈔菁華錄》梗概
 250828|地藏菩薩大智開示
