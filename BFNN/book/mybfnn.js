@@ -1006,8 +1006,11 @@ function footnotes() {
     var ret = `<tr><td nowrap valign="top" style="${styl}">`, a = v.split('|');
     if (a.length > 1)
       ret += `${a[0]}：</td><td style="${styl}">${a[1]}</td></tr>`;
-    else
-      ret += `&nbsp;[${num}]&nbsp;</td><td style="${styl}">${a[0]}</td></tr>`;
+    else {
+      if (!num) num = '&nbsp;';
+      else num = `&nbsp;[${num}]&nbsp;`;
+      ret += `${num}</td><td style="${styl}">${a[0]}</td></tr>`;
+    }
     return ret;
   }
   var len = arguments.length;
@@ -1017,8 +1020,7 @@ function footnotes() {
     styl = 'padding-top:4px';
     if (i>0) styl += '; border-top:0px solid white';
     else     styl += '; border-top:1px solid black';
-    ret += c(i+1, arguments[i]);
-//    ret += `<tr>${c('&nbsp;[')}${c(i+1,1)}${c(']&nbsp;&nbsp;')}${c(txt)}</tr>`;
+    ret += c(len <= 1 ? 0 : i+1, arguments[i]);
   }
   return ret + '</table>';
 }
