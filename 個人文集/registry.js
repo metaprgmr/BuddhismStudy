@@ -57,6 +57,7 @@ function listArticles() {
 260123|DZJ-synopsis.html|《地藏菩薩本願經》梗概
 250509|CAUSE-AND-EFFECT.html|《因果》
 261117|三細六粗
+261229|一心二門三大
 #######
 260519|勸學佛
 260107|百過歌
