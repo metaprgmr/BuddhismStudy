@@ -27,10 +27,11 @@ new (class extends SeriesContainer {
         var ttl = '解脫道論', author = '阿羅漢優波底沙 梁言大光造<br>梁扶南三藏僧伽婆羅譯';
         if (!this.volNum)
           this.writeStart(ttl)
-              .writeBody(`\n/TEXT030C/${author}\n${SC.text}\n\n/VOLSEP/`, true);
+              .writeBody(`\n/TEXT030C/${author}\n${SC.text}`, true);
         else
           this.writeStart(`${ttl}|（第${zNumber(this.volNum)}卷）`)
-              .writeBody(`\n/TEXT030C/${author}
+              .writeBody(`
+/TEXT030C/${author}
 ${SC.text}
 /VOLSEP/`, true);
       }

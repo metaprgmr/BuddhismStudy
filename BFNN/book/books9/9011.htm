@@ -22,14 +22,15 @@ var NJ = new (class extends SeriesContainer {
       constructor() {
         super();
         this.setVolumesInJS(true).setBuffer(buf).setXG().reInit(9011, 36);
-        this.volNum = NJ.volNum;
-        var ttl = '大般涅槃經', zn = zNumber(NJ.volNum);
-        if (NJ.volNum) // write the volume content
-          this.writeStart(`${ttl}||卷${zn}`, `${ttl} 卷${NJ.volNum}`)
-              .writeBody('\n/TEXT030C/宋代沙門慧嚴等依泥洹經加之\n\n' +
-                         `/TEXT339/大般涅槃經卷${zn}` +
-                         NJ.text +
-                         `\n/END/大般涅槃經卷${zn}\n/VOLSEP/`);
+        this.volNum = (typeof NJ.volNum == 'string') ? parseInt(NJ.volNum) : NJ.volNum;
+        var ttl = '大般涅槃經', zn = zNumber(this.volNum);
+        if (this.volNum) // write the volume content
+          this.writeStart(`${ttl}|卷${zn}`, `${ttl} 卷${this.volNum}`)
+              .writeBody(`\n/TEXT030C/宋代沙門慧嚴等依泥洹經加之
+
+/SECTION/大般涅槃經卷${zn}${NJ.text}
+/END/大般涅槃經卷${zn}
+/VOLSEP/`);
         else // write the grand TOC
           this.writeStart(ttl+'||Mahāparinirvāṇa Sūtra').writeBody(NJ.text);
         this.writeEnd();
